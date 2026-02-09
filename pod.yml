@@ -1,0 +1,11 @@
+kind: Pod
+apiVersion: v1
+metadata:
+ name: nginxaman
+ namespace: nginxaman
+spec:
+  containers:
+    - name: amannginx
+      image: nginx:latest
+      ports: 
+      - containerPort: 80  
