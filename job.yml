@@ -1,0 +1,18 @@
+kind: Job
+apiVersion: batch/v1
+metadata:
+  name: nginx-job
+  namespace: nginxaman
+spec:
+  completions: 1
+  parallelism: 1
+  template:         # The "Blueprint" starts here
+    metadata:       # Fixed spelling (was matadata)
+      labels:       # Fixed spelling (was lables)
+        app: batch-task
+    spec:           # This MUST be indented under template
+      containers:
+      - name: batch-container
+        image: busybox:latest
+        command: ["sh", "-c", "echo hello guys ram ram && sleep 10"] # Added a sleep time
+      restartPolicy: Never
