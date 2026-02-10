@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: minute-backup
+  namespace: nginxaman
+spec:
+  schedule: "*/2 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: minute-backup
+        spec: # This MUST be indented to be INSIDE 'template'
+          containers:
+          - name: backup-container
+            image: busybox
+            command:
+            - sh
+            - -c
+            - >
+              echo "backup started" ;
+              mkdir -p /backups &&
+              mkdir -p /data &&
+              cp -r /data /backups &&
+              echo "backup-completed" ;
+            volumeMounts:
+            - name: data-volume
+              mountPath: /data
+            - name: backup-volume
+              mountPath: /backups
+          restartPolicy: OnFailure # Note: Capital 'O' and 'F'
+          volumes:
+          - name: data-volume
+            hostPath:
+              path: /data
+              type: DirectoryOrCreate
+          - name: backup-volume
+            hostPath:
+              path: /backups
+              type: DirectoryOrCreate
+      
